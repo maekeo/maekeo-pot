@@ -1495,7 +1495,7 @@ body.flash-danger{animation:flashDanger .35s ease 6}
     </a>
   </div>
 
-  <div style="text-align:center;font-size:12px;color:var(--label3);padding:4px 0 8px">MAEKEO LAB v3.2.80</div>
+  <div style="text-align:center;font-size:12px;color:var(--label3);padding:4px 0 8px">MAEKEO LAB v3.2.81</div>
 
 </div><!-- /fixSection -->
 
@@ -1571,99 +1571,6 @@ body.flash-danger{animation:flashDanger .35s ease 6}
   </div>
 </div>
 
-<!-- 1주년 기념 이벤트 모달 -->
-<div class="modal-bg" id="eventModal">
-  <div class="modal-sheet">
-    <div class="modal-handle"></div>
-    <div style="text-align:center;padding:8px 0 4px">
-      <div style="font-size:44px;margin-bottom:10px">🎉</div>
-      <div style="font-size:20px;font-weight:700;color:var(--label);margin-bottom:6px">매커포트 1주년 기념 이벤트</div>
-      <div style="font-size:13px;color:var(--label2);margin-bottom:16px">함께해 주신 1년, 감사의 마음을 담았습니다.</div>
-    </div>
-    <div id="eventList"></div>
-    <div class="modal-btns" style="margin-top:12px">
-      <button class="btn btn-secondary" style="flex:1" onclick="closeEventModal()">닫기</button>
-    </div>
-  </div>
-</div>
-
-<!-- 1주년 이벤트 2 · 모카포트 용품세트 한정판 모달 -->
-<div class="modal-bg" id="setsModal">
-  <div class="modal-sheet" style="max-height:92vh;overflow-y:auto">
-    <div class="modal-handle"></div>
-    <div style="text-align:center;padding:8px 0 4px">
-      <div style="font-size:11px;font-weight:700;color:#C9A24B;letter-spacing:.5px;margin-bottom:4px">EVENT 3 · 1주년 한정판</div>
-      <div style="font-size:19px;font-weight:700;color:var(--label);margin-bottom:14px;word-break:keep-all">모카포트 용품세트 한정판 예약</div>
-    </div>
-    <div style="border-radius:14px;padding:16px;margin-bottom:10px;background:linear-gradient(135deg,#C9A24B,#E08A5B);color:#fff;text-align:center">
-      <div style="font-size:12px;font-weight:700;letter-spacing:2px;opacity:.9;margin-bottom:4px">ALL NEW</div>
-      <div style="font-size:18px;font-weight:800;margin-bottom:6px;word-break:keep-all">세트 구성품 전 품목 신규 제작</div>
-      <div style="font-size:12px;opacity:.95;word-break:keep-all">이번 한정판을 위해 새로 만든 용품으로만 구성했습니다.</div>
-    </div>
-    <div style="background:var(--blue);border-radius:14px;padding:16px;margin-bottom:10px;text-align:center;color:#fff;box-shadow:0 6px 18px rgba(0,122,255,.28)">
-      <div style="font-size:13px;font-weight:600;opacity:.9;margin-bottom:2px">🚚 발송 예정일</div>
-      <div style="font-size:28px;font-weight:800;letter-spacing:-.5px">11월 2~3주차</div>
-    </div>
-    <div style="background:var(--fill);border:1.5px solid var(--orange);border-radius:12px;padding:12px 14px;margin-bottom:10px;text-align:center">
-      <div style="font-size:14px;font-weight:700;color:var(--orange)">🔥 세트별 50개 한정</div>
-      <div id="setsDeadline" style="font-size:13px;color:var(--label2);margin-top:2px">10월 31일(토)까지 예약</div>
-    </div>
-    <div class="callout" style="margin-bottom:16px;font-size:12px;line-height:1.6;word-break:keep-all">ℹ️ 한정 수량이 조기에 소진되면 상품 페이지에 <b>자동으로 품절</b> 표시됩니다.</div>
-    <div id="setButtons"></div>
-    <div class="modal-btns" style="margin-top:8px">
-      <button class="btn btn-secondary" style="flex:1" onclick="closeSetsModal()">닫기</button>
-    </div>
-  </div>
-</div>
-
-<!-- 1주년 한정판 · 기존 구매자 확인 모달 -->
-<div class="modal-bg" id="buyerVerifyModal">
-  <div class="modal-sheet" style="max-height:92vh;overflow-y:auto">
-    <div class="modal-handle"></div>
-    <div style="text-align:center;padding:8px 0 4px">
-      <div style="font-size:11px;font-weight:700;color:#C9A24B;letter-spacing:.5px;margin-bottom:4px">EVENT 1 · 기존 구매자 전용</div>
-      <div style="font-size:19px;font-weight:700;color:var(--label);margin-bottom:14px;word-break:keep-all">1주년 특별 한정판 2컵 매커포트 예약</div>
-    </div>
-    <div style="border-radius:14px;padding:16px;margin-bottom:10px;background:linear-gradient(135deg,#C9A24B,#E08A5B);color:#fff;text-align:center">
-      <div style="font-size:12px;font-weight:700;letter-spacing:2px;opacity:.9;margin-bottom:4px">LAST LIMITED EDITION</div>
-      <div style="font-size:18px;font-weight:800;margin-bottom:12px;word-break:keep-all">마지막 한정판 2컵 매커포트</div>
-      <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
-        <span style="font-size:12px;font-weight:700;background:rgba(255,255,255,.22);padding:5px 10px;border-radius:999px">💰 특별 할인</span>
-        <span style="font-size:12px;font-weight:700;background:rgba(255,255,255,.22);padding:5px 10px;border-radius:999px">✒️ 특별 각인</span>
-        <span style="font-size:12px;font-weight:700;background:rgba(255,255,255,.22);padding:5px 10px;border-radius:999px">🪵 특별 원목손잡이</span>
-      </div>
-      <div style="font-size:12px;margin-top:12px;opacity:.95;word-break:keep-all">다시 만나기 어려운, 이번이 마지막 한정판입니다.</div>
-    </div>
-    <div style="background:var(--fill);border:1.5px solid var(--orange);border-radius:12px;padding:12px 14px;margin-bottom:10px;text-align:center">
-      <div style="font-size:15px;font-weight:800;color:var(--orange)">⏰ 11월 30일(월) 예약 마감</div>
-      <div id="limitedDeadline" style="font-size:13px;color:var(--label2);margin-top:3px;word-break:keep-all">2차 50개 한정 · 수량 소진 시 조기 마감</div>
-    </div>
-    <div style="background:var(--fill);border-radius:12px;padding:12px 14px;margin-bottom:18px">
-      <div style="font-size:13px;color:var(--label2);margin-bottom:8px">📦 발송 일정 <span style="font-size:12px">(예약 순서대로 발송)</span></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:6px;opacity:.55"><span style="color:var(--label2)">1차 <span style="font-size:12px;font-weight:600;margin-left:4px">50개</span> <span style="font-size:11px;font-weight:700;color:#fff;background:var(--label2);padding:2px 7px;border-radius:999px;margin-left:4px">마감</span></span><b style="color:var(--label2);text-decoration:line-through">12월말 예정</b></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px"><span style="color:var(--label2)">2차 <span style="font-size:12px;font-weight:600;color:var(--orange);margin-left:4px">50개</span> <span style="font-size:11px;font-weight:700;color:#fff;background:var(--orange);padding:2px 7px;border-radius:999px;margin-left:4px">예약 중</span></span><b style="color:var(--label)">27년 1월말 예정</b></div>
-    </div>
-    <div style="background:var(--bg2);border:1.5px solid var(--blue);border-radius:12px;padding:12px 14px;margin:-6px 0 18px;font-size:13px;color:var(--label2);line-height:1.65;word-break:keep-all">
-      <div style="font-weight:700;color:var(--label);margin-bottom:4px">📌 기존 예약자분들께 안내드립니다</div>
-      기존 <b style="color:var(--label)">1컵 또는 2컵 매커포트 예약자분들도</b> 한정판 예약이 가능합니다.<br>
-      다만, <b style="color:var(--label)">기존 예약을 취소하고 한정판 2컵만 별도로 예약하는 것은 불가능</b>합니다. 이 점 양해 부탁드립니다.
-    </div>
-    <div style="font-size:14px;font-weight:700;color:var(--label);margin-bottom:4px">기존 구매자 확인</div>
-    <div style="font-size:13px;color:var(--label2);margin-bottom:10px;line-height:1.5;word-break:keep-all">매커포트 주문 시 사용하신 <b style="color:var(--label)">이메일 아이디(@ 앞부분)</b>를 입력해 주세요.</div>
-    <input class="modal-input" id="buyerIdInput" type="text" placeholder="예: maekeo (maekeo@naver.com)" maxlength="64" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="email" onkeydown="if(event.key==='Enter')submitBuyerVerify()">
-    <div id="buyerVerifyMsg" style="display:none;margin-bottom:10px"></div>
-    <div style="font-size:12px;color:var(--label3);margin-bottom:8px;line-height:1.5">🔒 입력하신 아이디는 구매 이력 확인에만 사용되며 저장되지 않습니다.</div>
-    <div style="font-size:12px;color:var(--label2);margin-bottom:16px">구매자 확인이 안 되시나요? <a href="javascript:void(0)" onclick="openBuyerInquiry()" style="color:var(--blue);font-weight:600">대표 이메일로 문의하기</a></div>
-    <div class="careful-box" style="background:var(--fill);border:1.5px solid #C9A24B;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:13px;color:var(--label2);line-height:1.65;word-break:keep-all">
-      <div style="font-weight:700;color:var(--label);margin-bottom:4px">🙏 신중한 예약을 부탁드립니다</div>
-      매커포트는 예약해 주신 수량에 맞춰 생산하는 <b style="color:var(--label)">주문 생산 방식</b>입니다. 예약 수량만큼 부품과 소재를 미리 준비하기 때문에, 중간에 취소가 생기면 생산 일정과 <b style="color:var(--label)">다른 예약자분들의 발송</b>에도 영향을 줄 수 있습니다. 발송 일정을 꼭 확인하신 뒤, 신중하게 예약해 주시면 감사하겠습니다.
-    </div>
-    <div class="modal-btns">
-      <button class="btn btn-secondary" style="flex:1" onclick="closeBuyerVerify()">취소</button>
-      <button class="btn btn-primary" style="flex:2" id="buyerVerifyBtn" onclick="submitBuyerVerify()">확인</button>
-    </div>
-  </div>
-</div>
 
 <!-- 매커 커피 게임 모달 -->
 <div class="modal-bg" id="gameModal">
@@ -1788,17 +1695,6 @@ body.flash-danger{animation:flashDanger .35s ease 6}
       <div style="font-size:20px;font-weight:700;color:var(--label);margin-bottom:6px">매커포트 예약</div>
       <div style="font-size:13px;color:var(--label2);margin-bottom:16px">예약하실 상품을 선택해주세요.</div>
     </div>
-    <button onclick="selectReserve('limited')" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,rgba(201,162,75,.14),rgba(224,138,91,.14));border:1.5px solid #C9A24B;border-radius:14px;padding:16px;cursor:pointer;font-family:inherit;margin-bottom:8px;text-align:left">
-      <span style="display:flex;align-items:center;gap:10px">
-        <span style="font-size:22px">🎉</span>
-        <span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px">
-          <span style="font-size:11px;font-weight:800;color:#fff;background:linear-gradient(90deg,#C9A24B,#E08A5B);border-radius:6px;padding:1px 7px">1주년 기념 · 기존 구매자 전용</span>
-          <span style="font-size:15px;font-weight:600;color:var(--label)">한정판 2컵 매커포트 예약</span>
-          <span id="limitedListSub" style="font-size:12px;font-weight:700;color:var(--red)">⏰ 11월 30일(월) 마감 · 2차 예약 중</span>
-        </span>
-      </span>
-      <span style="font-size:18px;color:var(--label3)">›</span>
-    </button>
     <button onclick="selectReserve('preorder')" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg2);border:1.5px solid var(--sep);border-radius:14px;padding:16px;cursor:pointer;font-family:inherit;margin-bottom:8px">
       <span style="display:flex;align-items:center;gap:10px">
         <span style="font-size:22px">☕☕</span>
@@ -3444,7 +3340,6 @@ function storyToReserve() {
 }
 function openReserveSelectModal() {
   updatePreorderCountdown();
-  if (isLimitedClosed()) { const e = document.getElementById('limitedListSub'); if (e) { e.textContent = '예약 마감 · 성원에 감사드립니다'; e.style.color = 'var(--label3)'; } }
   document.getElementById('reserveSelectModal').classList.add('show');
 }
 function closeReserveSelectModal() {
@@ -3453,8 +3348,7 @@ function closeReserveSelectModal() {
 function selectReserve(type) {
   track('reserve', type);
   closeReserveSelectModal();
-  if (type === 'limited') { track('ev', 'limited'); openBuyerVerify(); }
-  else if (type === 'preorder') openPreorderModal();
+  if (type === 'preorder') openPreorderModal();
   else if (type === 'onecup') openReserveInfoModal();
   else if (type === 'boiler') openBoilerInfoModal();
   else if (type === 'container') openContainerInfoModal();
@@ -3465,179 +3359,6 @@ function goToContainerPage() {
   track('go', 'container');
   window.open('https://www.maekeo.kr/goods/goods_view.php?goodsNo=1000000056', '_blank');
   closeContainerInfoModal();
-}
-
-// ═══ 1주년 기념 이벤트 ═══
-// url이 비어 있으면 '오픈 예정'으로 표시되고 눌러도 이동하지 않음
-const EVENTS = [
-  { key: 'limited', icon: '☕', title: '1주년 특별 한정판 2컵 매커포트 예약', desc: '1차 마감 · 2차 예약 중', url: '', verify: true },
-];
-function renderEventList() {
-  const box = document.getElementById('eventList');
-  if (!box) return;
-  box.innerHTML = EVENTS.map((ev, i) => {
-    const open = ev.sets ? hasSetLinks() : !!ev.url;
-    const closed = ev.preorder ? isPreorderClosed() : isLimitedClosed();
-    const chip = ((ev.verify || ev.preorder || (ev.sets && open)) && closed)
-      ? '<span style="font-size:12px;font-weight:600;color:var(--label2);background:var(--fill);padding:4px 10px;border-radius:999px;white-space:nowrap">예약 마감</span>'
-      : ev.verify
-      ? '<span style="font-size:12px;font-weight:700;color:#fff;background:linear-gradient(90deg,#C9A24B,#E08A5B);padding:4px 10px;border-radius:999px;white-space:nowrap">예약 중</span>'
-      : open
-      ? '<span style="font-size:12px;font-weight:700;color:#fff;background:linear-gradient(90deg,#C9A24B,#E08A5B);padding:4px 10px;border-radius:999px;white-space:nowrap">참여하기</span>'
-      : '<span style="font-size:12px;font-weight:600;color:var(--label2);background:var(--fill);padding:4px 10px;border-radius:999px;white-space:nowrap">오픈 예정</span>';
-    return '<button onclick="goEvent(' + i + ')" style="width:100%;display:flex;align-items:center;gap:12px;background:var(--bg2);border:1.5px solid var(--sep);border-radius:14px;padding:14px;cursor:pointer;font-family:inherit;margin-bottom:8px;text-align:left">'
-      + '<span style="flex:none;width:44px;height:44px;border-radius:12px;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:22px">' + ev.icon + '</span>'
-      + '<span style="flex:1;min-width:0;word-break:keep-all">'
-      +   '<span style="display:block;font-size:11px;font-weight:700;color:#C9A24B;letter-spacing:.5px;margin-bottom:2px">EVENT ' + (i + 1) + '</span>'
-      +   '<span style="display:block;font-size:15px;font-weight:600;color:var(--label);line-height:1.35">' + escapeHtml(ev.title) + '</span>'
-      +   '<span style="display:block;font-size:12px;color:var(--label2);margin-top:2px">' + escapeHtml(ev.desc) + '</span>'
-      + '</span>' + chip + '</button>';
-  }).join('');
-}
-function openEventModal() {
-  track('banner', 'event');
-  renderEventList();
-  document.getElementById('eventModal').classList.add('show');
-}
-function closeEventModal() { document.getElementById('eventModal').classList.remove('show'); }
-function goEvent(i) {
-  const ev = EVENTS[i];
-  if (ev) track('ev', ev.key);
-  if (ev && ev.verify) { closeEventModal(); openBuyerVerify(); return; }
-  if (ev && ev.preorder) { closeEventModal(); openPreorderModal(); return; }
-  if (ev && ev.sets && hasSetLinks()) { closeEventModal(); openSetsModal(); return; }
-  if (!ev || !ev.url) { toast('곧 오픈됩니다. 조금만 기다려 주세요!'); return; }
-  track('go', 'beans');
-  window.open(ev.url, '_blank');
-  closeEventModal();
-}
-
-// ── 1주년 한정판: 기존 구매자 확인 (서버에서 HMAC 비교, 앱에는 고객 정보 없음) ──
-let _buyerUrl = '';
-let _buyerBusy = false;
-// 1주년 한정판: 마감일 없음 (예약 진행 중). 마감이 필요하면 isLimitedClosed에 날짜 비교를 다시 넣을 것
-const PREORDER_DEADLINE = new Date(2026, 9, 31, 23, 59, 59); // 2컵 프리오더 10월 31일 마감
-function isPreorderClosed() { return Date.now() > PREORDER_DEADLINE.getTime(); }
-const LIMITED_END = new Date(2026, 11, 1); // 11월 30일(월) 23:59까지
-function isLimitedClosed() { return Date.now() >= LIMITED_END.getTime(); }
-function limitedDday() { const t = new Date(); t.setHours(0,0,0,0); return Math.round((LIMITED_END - t) / 86400000) - 1; }
-function openBuyerVerify() {
-  _buyerUrl = '';
-  const inp = document.getElementById('buyerIdInput');
-  inp.value = ''; inp.disabled = false;
-  setBuyerMsg('', '');
-  const btn = document.getElementById('buyerVerifyBtn');
-  btn.textContent = '확인'; btn.disabled = false;
-  if (!isLimitedClosed()) {
-    const d = limitedDday();
-    document.getElementById('limitedDeadline').textContent = (d > 0 ? '마감까지 D-' + d : '오늘 마감 · 마지막 기회') + ' · 2차 50개 한정 · 수량 소진 시 조기 마감';
-  }
-  if (isLimitedClosed()) {
-    inp.disabled = true; btn.disabled = true; btn.textContent = '예약 마감';
-    document.getElementById('limitedDeadline').textContent = '예약이 마감되었습니다';
-    setBuyerMsg('warn', '1주년 한정판 예약이 마감되었습니다. 성원에 감사드립니다.');
-  }
-  document.getElementById('buyerVerifyModal').classList.add('show');
-  setTimeout(() => inp.focus(), 300);
-}
-function closeBuyerVerify() { document.getElementById('buyerVerifyModal').classList.remove('show'); }
-function setBuyerMsg(type, html) {
-  const el = document.getElementById('buyerVerifyMsg');
-  if (!type) { el.style.display = 'none'; el.innerHTML = ''; return; }
-  el.className = type === 'ok' ? 'callout' : 'callout callout-warn';
-  el.style.display = 'block';
-  el.innerHTML = html;
-}
-const BUYER_INQUIRY_EMAIL = 'maeilcoffees@gmail.com';
-function openBuyerInquiry() {
-  const id = (document.getElementById('buyerIdInput').value || '').trim();
-  const subject = '[1주년 한정판] 기존 구매자 확인 문의';
-  const body = '매커포트 1주년 한정판 예약을 위해 기존 구매자 확인을 요청합니다.\n\n'
-    + '- 앱에 입력한 아이디: ' + id + '\n'
-    + '- 주문자 성함: \n'
-    + '- 주문 시 전화번호: \n\n'
-    + '확인 후 예약 방법을 안내 부탁드립니다.';
-  location.href = 'mailto:' + BUYER_INQUIRY_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-}
-async function submitBuyerVerify() {
-  if (_buyerUrl) { track('go', 'limited'); window.open(_buyerUrl, '_blank'); closeBuyerVerify(); return; }
-  if (_buyerBusy || isLimitedClosed()) return;
-  const inp = document.getElementById('buyerIdInput');
-  const id = inp.value.trim().split('@')[0];
-  if (id.length < 2) { setBuyerMsg('warn', '이메일 아이디(@ 앞부분)를 입력해 주세요.'); return; }
-  const btn = document.getElementById('buyerVerifyBtn');
-  _buyerBusy = true; btn.disabled = true; btn.textContent = '확인 중…';
-  try {
-    const res = await fetch('/.netlify/functions/verify-event', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id })
-    });
-    const data = await res.json();
-    if (data.ok && data.url) {
-      _buyerUrl = data.url;
-      track('verify', 'ok');
-      inp.disabled = true;
-      setBuyerMsg('ok', '✅ <b>기존 구매자로 확인되었습니다.</b> 감사합니다!');
-      btn.textContent = '예약하러 가기 →';
-    } else if (data.reason === 'not_ready') {
-      setBuyerMsg('warn', '아직 예약 오픈 전입니다. 조금만 기다려 주세요!');
-      btn.textContent = '확인';
-    } else if (data.reason === 'closed') {
-      setBuyerMsg('warn', '1주년 한정판 예약이 마감되었습니다. 성원에 감사드립니다.');
-      btn.textContent = '확인';
-    } else if (data.reason === 'too_many') {
-      setBuyerMsg('warn', '시도 횟수가 많습니다. 10분 후 다시 시도해 주세요.');
-      btn.textContent = '확인';
-    } else {
-      track('verify', 'fail');
-      setBuyerMsg('warn', '확인되지 않았습니다. <b>매커포트 주문 시 사용하신 이메일</b>의 아이디인지 확인해 주세요.<br>계속 확인되지 않으면 <b>주문자 성함과 전화번호</b>를 대표 이메일로 보내 주세요. 확인 후 안내드립니다.'
-        + '<button onclick="openBuyerInquiry()" style="width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer">📧 대표 이메일로 구매자 확인 문의</button>');
-      btn.textContent = '확인';
-    }
-  } catch (e) {
-    setBuyerMsg('warn', '네트워크 연결을 확인한 뒤 다시 시도해 주세요.');
-    btn.textContent = '확인';
-  } finally {
-    _buyerBusy = false; btn.disabled = false;
-  }
-}
-
-// ── 1주년 이벤트 2: 모카포트 용품세트 한정판 (중형·대형) ──
-// 링크가 하나도 없으면 목록에서 '오픈 예정'으로 표시
-const SET_LINKS = {
-  mid: 'https://www.maekeo.kr/goods/goods_view.php?goodsNo=1000000054',   // 중형 용품세트
-  large: 'https://www.maekeo.kr/goods/goods_view.php?goodsNo=1000000055', // 대형 용품세트
-};
-function hasSetLinks() { return !!(SET_LINKS.mid || SET_LINKS.large); }
-function renderSetButtons() {
-  const closed = isLimitedClosed();
-  const items = [
-    { key: 'mid', name: '중형 용품세트' },
-    { key: 'large', name: '대형 용품세트' },
-  ];
-  document.getElementById('setButtons').innerHTML = items.map(it => {
-    const url = SET_LINKS[it.key];
-    const on = !!url && !closed;
-    const right = closed ? '예약 마감' : (url ? '예약하기 ›' : '준비 중');
-    return '<button ' + (on ? 'onclick="goSetLink(\'' + it.key + '\')"' : 'disabled')
-      + ' style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:14px;padding:16px;margin-bottom:8px;font-family:inherit;cursor:' + (on ? 'pointer' : 'default') + ';'
-      + (on ? 'background:var(--blue);border:0;color:#fff' : 'background:var(--fill);border:1.5px solid var(--sep);color:var(--label3)') + '">'
-      + '<span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px"><span style="font-size:16px;font-weight:700">' + it.name + '</span>'
-      + '<span style="font-size:12px;opacity:.85">50개 한정 · 11월 2~3주차 발송</span></span>'
-      + '<span style="font-size:14px;font-weight:700;white-space:nowrap">' + right + '</span></button>';
-  }).join('');
-}
-function openSetsModal() {
-  renderSetButtons();
-  if (isLimitedClosed()) document.getElementById('setsDeadline').textContent = '예약이 마감되었습니다';
-  document.getElementById('setsModal').classList.add('show');
-}
-function closeSetsModal() { document.getElementById('setsModal').classList.remove('show'); }
-function goSetLink(key) {
-  const url = SET_LINKS[key];
-  if (!url || isLimitedClosed()) return;
-  track('go', key === 'mid' ? 'setmid' : 'setlarge');
-  window.open(url, '_blank');
-  closeSetsModal();
 }
 
 function openReserveInfoModal() {
@@ -4259,7 +3980,7 @@ function saveApiKey() {
 }
 
 // ═══ 버전 체크 ═══
-const CURRENT_VERSION = 'v3.2.80';
+const CURRENT_VERSION = 'v3.2.81';
 
 async function checkVersionFromServer() {
   try {
