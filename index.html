@@ -1495,7 +1495,7 @@ body.flash-danger{animation:flashDanger .35s ease 6}
     </a>
   </div>
 
-  <div style="text-align:center;font-size:12px;color:var(--label3);padding:4px 0 8px">MAEKEO LAB v3.2.81</div>
+  <div style="text-align:center;font-size:12px;color:var(--label3);padding:4px 0 8px">MAEKEO LAB v3.2.82</div>
 
 </div><!-- /fixSection -->
 
@@ -3552,7 +3552,7 @@ function closePreorderModal() {
 function goToPreorderPage() {
   track('go', 'preorder');
   // 12월말 발송분 예약이 끝나면(11/9 0시~) 27년 1월말 발송 상품으로 자동 전환
-  window.open('https://www.maekeo.kr/goods/goods_view.php?goodsNo=' + (preorderClosed() ? '1000000059' : '1000000052'), '_blank');
+  window.open('https://www.maekeo.kr/goods/goods_view.php?goodsNo=' + (Date.now() >= BATCH2_END.getTime() ? '1000000060' : preorderClosed() ? '1000000059' : '1000000052'), '_blank');
   closePreorderModal();
 }
 function updatePreorderCountdown() {
@@ -3577,8 +3577,16 @@ function updatePreorderCountdown() {
       else if (d2 === 1) { el.textContent = 'D-1'; if (sub) sub.textContent = '내일(11월 30일) 마감 · 서둘러 주세요'; }
       else { el.textContent = 'D-DAY'; if (sub) sub.textContent = '오늘 마감 · 마지막 기회입니다'; }
     } else {
+      // 12월 1일 0시부터: 27년 2월말 발송분으로 전환
       if (box) box.style.display = 'none';
-      if (list) list.style.display = 'none';
+      if (list) { list.style.display = ''; list.style.color = 'var(--label2)'; list.textContent = '27년 2월말 발송분 예약 중'; }
+      set('preorderBadge', '다음 발송분 프리오더');
+      set('preorderTitle', '27년 2월말 발송 2컵 매커포트<br>프리오더 예약');
+      set('preorderQty', '🔥 수량 소진 시 조기 마감될 수 있습니다');
+      set('preorderShip', '27년 2월말 예정');
+      { const n = document.getElementById('preorderNote'); if (n) n.style.display = 'none'; }
+      { const n = document.getElementById('preorderPriceUp'); if (n) n.style.display = 'none'; }
+      return;
     }
     set('preorderBadge', '다음 발송분 프리오더');
     set('preorderTitle', '27년 1월말 발송 2컵 매커포트<br>프리오더 예약');
@@ -3980,7 +3988,7 @@ function saveApiKey() {
 }
 
 // ═══ 버전 체크 ═══
-const CURRENT_VERSION = 'v3.2.81';
+const CURRENT_VERSION = 'v3.2.82';
 
 async function checkVersionFromServer() {
   try {
