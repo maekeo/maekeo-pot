@@ -3579,10 +3579,10 @@ function updatePreorderCountdown() {
     } else {
       // 12월 1일 0시부터: 27년 2월말 발송분으로 전환
       if (box) box.style.display = 'none';
-      if (list) { list.style.display = ''; list.style.color = 'var(--label2)'; list.textContent = '27년 2월말 발송분 예약 중'; }
+      if (list) { list.style.display = ''; list.style.color = 'var(--label2)'; list.textContent = '27년 2월말 발송분 · 한정 100개'; }
       set('preorderBadge', '다음 발송분 프리오더');
       set('preorderTitle', '27년 2월말 발송 2컵 매커포트<br>프리오더 예약');
-      set('preorderQty', '🔥 수량 소진 시 조기 마감될 수 있습니다');
+      set('preorderQty', '🔥 한정 수량 100개<br><span style="font-weight:600;color:var(--label2)">예약이 몰리면 조기에 소진될 수 있습니다</span>');
       set('preorderShip', '27년 2월말 예정');
       { const n = document.getElementById('preorderNote'); if (n) n.style.display = 'none'; }
       { const n = document.getElementById('preorderPriceUp'); if (n) n.style.display = 'none'; }
