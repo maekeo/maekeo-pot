@@ -1,2 +1,21 @@
 [build]
   functions = "netlify/functions"
+
+# Cloudflare Pages와 같은 주소(/api/*)로 쓰기 위한 연결
+[[redirects]]
+  from = "/api/track"
+  to = "/.netlify/functions/track"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/stats"
+  to = "/.netlify/functions/stats"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/version"
+  to = "/.netlify/functions/version"
+  status = 200
+  force = true

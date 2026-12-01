@@ -331,6 +331,40 @@ body.flash-danger{animation:flashDanger .35s ease 6}
 .callout-warn{border:1.5px solid var(--orange)}
 .callout-warn .callout-hd{color:var(--orange)}
 </style>
+<script>
+// ═══ 주소 이전: 새 주소에서 이전 주소의 기록 받기 (#mig=...) ═══
+(function () {
+  if (location.hash.indexOf('#mig=') !== 0) return;
+  document.documentElement.style.visibility = 'hidden';
+  const done = (n) => { try { sessionStorage.setItem('maekeo_mig_done', String(n)); } catch (e) {} location.replace(location.pathname); };
+  (async () => {
+    let n = 0;
+    try {
+      const b64 = location.hash.slice(5).replace(/-/g, '+').replace(/_/g, '/');
+      const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      const text = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+      const data = JSON.parse(text);
+      for (const [k, v] of Object.entries(data)) {
+        if (!/^maekeo_[a-z_]+$/.test(k) || typeof v !== 'string') continue;
+        const cur = localStorage.getItem(k);
+        if (cur === null || cur === '' || cur === '[]' || cur === '{}') { localStorage.setItem(k, v); n++; continue; }
+        if (k === 'maekeo_records') {
+          const a = JSON.parse(cur), b = JSON.parse(v), seen = new Set(), out = [];
+          for (const r of a.concat(b)) { const id = r && (r.id || JSON.stringify(r)); if (!seen.has(id)) { seen.add(id); out.push(r); } }
+          out.sort((x, y) => (y.id || 0) - (x.id || 0));
+          localStorage.setItem(k, JSON.stringify(out.slice(0, 100))); n++;
+        } else if (k === 'maekeo_brew_stats') {
+          const a = JSON.parse(cur), b = JSON.parse(v);
+          a.days = a.days || {};
+          for (const [d, c] of Object.entries(b.days || {})) a.days[d] = Math.max(a.days[d] || 0, c);
+          localStorage.setItem(k, JSON.stringify(Object.assign({}, b, a))); n++;
+        }
+      }
+    } catch (e) { n = -1; }
+    done(n);
+  })();
+})();
+</script>
 </head>
 <body>
 <!-- PWA 설치 안내 팝업 -->
@@ -1683,6 +1717,24 @@ body.flash-danger{animation:flashDanger .35s ease 6}
       <button class="btn btn-secondary" style="flex:1" onclick="closeStoryModal()">닫기</button>
       <button class="btn btn-primary" style="flex:2" onclick="storyToReserve()">매커포트 예약하기 →</button>
     </div>
+  </div>
+</div>
+
+<!-- 주소 이전 안내 모달 (MOVE_TO 설정 시 이전 주소에서 표시) -->
+<div class="modal-bg" id="moveModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div style="text-align:center;padding:8px 0 4px">
+      <div style="font-size:44px;margin-bottom:10px">🏠</div>
+      <div style="font-size:20px;font-weight:800;color:var(--label);margin-bottom:8px">매커랩 주소가 바뀌었어요</div>
+      <div style="font-size:14px;color:var(--label2);line-height:1.6;word-break:keep-all;margin-bottom:14px">더 안정적인 서비스를 위해 새 주소로 이사했습니다.<br>아래 버튼을 누르면 <b style="color:var(--label)">추출 기록과 커피 달력</b>을 그대로 가지고 새 주소로 이동합니다.</div>
+      <div id="moveAddr" style="font-size:17px;font-weight:800;color:var(--blue);margin-bottom:14px"></div>
+    </div>
+    <div style="background:var(--fill);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:13px;color:var(--label2);line-height:1.65;word-break:keep-all">
+      📱 <b style="color:var(--label)">앱으로 쓰시던 분</b>은 새 주소에서 <b style="color:var(--label)">'홈 화면에 추가'</b>로 앱을 다시 설치해 주세요. 설치 후 기존 매커랩 앱은 삭제하셔도 됩니다.
+    </div>
+    <button class="btn btn-primary" style="width:100%;margin-bottom:8px" onclick="moveToNewAddress()">내 기록 가지고 새 주소로 이동 →</button>
+    <button class="btn btn-secondary" style="width:100%" onclick="document.getElementById('moveModal').classList.remove('show')">나중에</button>
   </div>
 </div>
 
@@ -3270,7 +3322,7 @@ function track(t, d, once) {
       sessionStorage.setItem(k, '1');
     }
     const body = JSON.stringify({ t, d: d || '-', dv: _trk.dv, m: _trk.mode, a: _trk.aid });
-    const url = '/.netlify/functions/track';
+    const url = '/api/track';
     if (!(navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'application/json' })))) {
       fetch(url, { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'application/json' } }).catch(() => {});
     }
@@ -3994,6 +4046,38 @@ function saveApiKey() {
   document.getElementById('analyzeRow').style.display = 'none';
   setTimeout(doAnalysis, 500);
 }
+
+
+// ═══ 주소 이전 ═══
+// 새 주소로 옮길 때 MOVE_TO 에 새 주소를 넣고 배포하면, 이전 주소에서 이사 안내가 뜬다
+const MOVE_TO = ''; // 예: 'https://lab.maekeo.kr'
+async function moveToNewAddress() {
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (/^maekeo_[a-z_]+$/.test(k) && !/^maekeo_(trk_|openai_key|api_key|records_corrupt_backup)/.test(k)) data[k] = localStorage.getItem(k);
+  }
+  let hash = '';
+  try {
+    const buf = await new Response(new Blob([JSON.stringify(data)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
+    let bin = ''; new Uint8Array(buf).forEach(b => { bin += String.fromCharCode(b); });
+    hash = '#mig=' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  } catch (e) {}
+  location.href = MOVE_TO + '/' + hash;
+}
+(function () {
+  try {
+    const n = sessionStorage.getItem('maekeo_mig_done');
+    if (n !== null) {
+      sessionStorage.removeItem('maekeo_mig_done');
+      setTimeout(() => toast(+n >= 0 ? '🏠 새 주소로 기록을 옮겨왔어요' : '기록을 옮기지 못했어요. 이전 주소에서 다시 시도해 주세요'), 600);
+    }
+  } catch (e) {}
+  if (MOVE_TO && location.origin !== MOVE_TO) {
+    document.getElementById('moveAddr').textContent = MOVE_TO.replace(/^https?:\/\//, '');
+    setTimeout(() => document.getElementById('moveModal').classList.add('show'), 400);
+  }
+})();
 
 // ═══ 버전 체크 ═══
 const CURRENT_VERSION = 'v3.2.85';

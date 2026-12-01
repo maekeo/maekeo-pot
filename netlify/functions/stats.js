@@ -23,7 +23,7 @@ function toKeys(str) {
   return out.replace(/\s+/g, '').toLowerCase();
 }
 
-const H = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
+const H = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'x-stats-pass, content-type', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' };
 
 function same(a, b) {
   const x = crypto.createHash('sha256').update(String(a)).digest();
@@ -35,6 +35,7 @@ function kstDay(offset) {
 }
 
 exports.handler = async (event) => {
+  if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers: H, body: '' };
   // 공백 제거, 대소문자 무시, 한글 자판으로 입력된 값도 같은 키로 인정
   const pass = toKeys(process.env.STATS_PASSWORD || '');
   if (!pass) return { statusCode: 503, headers: H, body: JSON.stringify({ error: 'not_configured' }) };
@@ -59,6 +60,17 @@ exports.handler = async (event) => {
       const code = crypto.randomBytes(4).toString('hex').slice(0, 6);
       await store.setJSON('links/' + code, { label, type, created: kstDay(0) });
       return { statusCode: 200, headers: H, body: JSON.stringify({ code }) };
+    }
+    // 새 서버(Cloudflare)로 옮기기 위한 하루치 내보내기
+    if (b.action === 'export' && /^\d{4}-\d{2}-\d{2}$/.test(String(b.day || ''))) {
+      const keys = (await store.list({ prefix: b.day + '/' })).blobs.map(x => x.key);
+      const rows = keys.map(k => { const [day, type, detail, device, mode, aid, t] = k.split('/'); return [day, type, detail, device, mode, aid, parseInt(t, 10) || 0]; });
+      let links = [];
+      if (b.withLinks) {
+        const lk = (await store.list({ prefix: 'links/' })).blobs.map(x => x.key);
+        links = (await Promise.all(lk.map(async k => { const v = await store.get(k, { type: 'json' }); return v ? { code: k.slice(6), ...v } : null; }))).filter(Boolean);
+      }
+      return { statusCode: 200, headers: H, body: JSON.stringify({ rows, links }) };
     }
     if (b.action === 'deleteLink' && /^[a-z0-9]{3,12}$/.test(String(b.code || ''))) {
       await store.delete('links/' + b.code);

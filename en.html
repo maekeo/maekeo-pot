@@ -113,8 +113,8 @@ function send(d) {
     const ua = navigator.userAgent;
     const dv = /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : /Mobi/.test(ua) ? 'other' : 'pc';
     const b = JSON.stringify({ t: 'en', d, dv, m: 'web', a: aid });
-    navigator.sendBeacon ? navigator.sendBeacon('/.netlify/functions/track', new Blob([b], { type: 'application/json' }))
-      : fetch('/.netlify/functions/track', { method: 'POST', body: b, keepalive: true });
+    navigator.sendBeacon ? navigator.sendBeacon('/api/track', new Blob([b], { type: 'application/json' }))
+      : fetch('/api/track', { method: 'POST', body: b, keepalive: true });
   } catch (e) {}
 }
 try { if (!sessionStorage.getItem('maekeo_en_view')) { sessionStorage.setItem('maekeo_en_view', '1'); send('view'); } } catch (e) {}

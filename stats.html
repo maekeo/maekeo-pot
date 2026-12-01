@@ -55,7 +55,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:10px}
 
   <div id="login" class="card">
     <h2>관리자 비밀번호</h2>
-    <p class="hint">Netlify 환경변수 STATS_PASSWORD 에 등록한 비밀번호</p>
+    <p class="hint">서버 환경변수 STATS_PASSWORD 에 등록한 비밀번호</p>
     <div class="row">
       <input id="pw" type="password" placeholder="비밀번호" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1;min-width:180px">
       <button onclick="login()">보기</button>
@@ -164,6 +164,12 @@ details summary{cursor:pointer;font-size:13px;color:var(--blue);margin-top:10px}
       <p class="hint">사장님이 테스트로 여는 방문이 통계에 섞이지 않게 합니다. 같은 브라우저에서 매커랩을 열 때 적용됩니다.</p>
       <div class="row"><button class="sec" id="optBtn" onclick="toggleOpt()"></button><span class="muted" id="optState"></span></div>
     </div>
+
+    <div class="card" id="migCard" style="display:none">
+      <h2>이전 서버 통계 가져오기</h2>
+      <p class="hint">예전 주소(maekeo-pot.netlify.app)에 쌓인 통계와 전용 링크를 이 서버로 옮깁니다. 주소 전환 직후 한 번만 누르면 됩니다.</p>
+      <div class="row"><button class="sec" id="migBtn" onclick="migrateStats()">가져오기 시작</button><span class="muted" id="migState"></span></div>
+    </div>
   </div>
 </main>
 <div id="tip"></div>
@@ -184,9 +190,9 @@ $('pw').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
 async function load(fromLogin) {
   $('loginErr').textContent = '';
   try {
-    const res = await fetch('/.netlify/functions/stats?days=' + $('days').value, { headers: { 'x-stats-pass': encodeURIComponent(PW) }, cache: 'no-store' });
+    const res = await fetch('/api/stats?days=' + $('days').value, { headers: { 'x-stats-pass': encodeURIComponent(PW) }, cache: 'no-store' });
     if (res.status === 401) { showLogin('비밀번호가 맞지 않습니다. 영문 모드로 입력했는지 확인해 주세요.'); return; }
-    if (res.status === 503) { showLogin('Netlify에 STATS_PASSWORD 환경변수가 아직 등록되지 않았습니다.'); return; }
+    if (res.status === 503) { showLogin('서버에 STATS_PASSWORD 환경변수가 아직 등록되지 않았습니다.'); return; }
     if (!res.ok) throw new Error(res.status);
     const data = await res.json();
     try { sessionStorage.setItem('maekeo_stats_pw', PW); } catch (e) {}
@@ -345,6 +351,31 @@ function renderGrinders(list, gm) {
 
 // 전용 링크
 const SITE = location.origin;
+const OLD_SITE = 'https://maekeo-pot.netlify.app';
+if (!/netlify\.app$/.test(location.hostname)) $('migCard').style.display = '';
+async function migrateStats() {
+  if (!confirm('이전 서버의 최근 120일 통계를 가져옵니다. 한 번만 실행해 주세요. 진행할까요?')) return;
+  $('migBtn').disabled = true;
+  let total = 0, failDays = 0;
+  for (let i = 119; i >= 0; i--) {
+    const day = new Date(Date.now() + 9 * 3600 * 1000 - i * 86400000).toISOString().slice(0, 10);
+    $('migState').textContent = day + ' 가져오는 중… (지금까지 ' + total + '건)';
+    try {
+      const r = await fetch(OLD_SITE + '/.netlify/functions/stats', { method: 'POST', headers: { 'x-stats-pass': encodeURIComponent(PW), 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'export', day, withLinks: i === 0 }) });
+      if (!r.ok) throw new Error(r.status);
+      const { rows, links } = await r.json();
+      for (let j = 0; j < Math.max(rows.length, 1); j += 5000) {
+        const part = rows.slice(j, j + 5000);
+        if (!part.length && !(links && links.length)) break;
+        const w = await fetch('/api/stats', { method: 'POST', headers: { 'x-stats-pass': encodeURIComponent(PW), 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'import', rows: part, links: j === 0 ? links : [] }) });
+        if (!w.ok) throw new Error('import ' + w.status);
+        total += part.length;
+      }
+    } catch (e) { failDays++; }
+  }
+  $('migState').textContent = '완료: ' + total + '건' + (failDays ? ' · 실패한 날 ' + failDays + '일' : '');
+  load();
+}
 function renderLinks(links, source) {
   if (!links.length) { $('links').innerHTML = '<tr><td class="muted">아직 만든 링크가 없습니다.</td></tr>'; return; }
   $('links').innerHTML = '<tr><th>링크</th><th class="n">방문자</th></tr>' + links.map(l => {
@@ -357,7 +388,7 @@ function renderLinks(links, source) {
   }).join('');
 }
 async function api(body) {
-  const res = await fetch('/.netlify/functions/stats', { method: 'POST', headers: { 'x-stats-pass': encodeURIComponent(PW), 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const res = await fetch('/api/stats', { method: 'POST', headers: { 'x-stats-pass': encodeURIComponent(PW), 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   if (!res.ok) throw new Error(res.status);
   return res.json();
 }
