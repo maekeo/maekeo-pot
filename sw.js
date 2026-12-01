@@ -21,6 +21,7 @@ self.addEventListener('fetch', (e) => {
   // API 요청은 그냥 통과
   if (
     e.request.url.includes('netlify/functions') ||
+    e.request.url.includes('/api/') ||
     e.request.url.includes('openai.com') ||
     e.request.url.includes('onrender.com')
   ) return;
