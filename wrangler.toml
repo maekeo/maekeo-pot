@@ -1,0 +1,10 @@
+# Cloudflare Pages 설정 (이 파일이 바인딩의 기준. 대시보드에서는 바인딩 수정 불가)
+# 비밀값 STATS_PASSWORD는 여기 넣지 말고: npx wrangler pages secret put STATS_PASSWORD --project-name maekeo-pot
+name = "maekeo-pot"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "maekeo-stats"
+database_id = "6df313f6-fcfa-4cbf-b38a-367c55849195"
