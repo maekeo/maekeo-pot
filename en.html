@@ -62,7 +62,7 @@ body{margin:0;background:var(--bg);color:var(--label);font-family:-apple-system,
   <section class="card" id="order">
     <h2>How to Order</h2>
     <ol class="steps">
-      <li><div class="num">1</div><div><b>Email us</b><span>Send your name, country, shipping address and quantity to <a class="email" href="#" data-mail>maeilcoffees@gmail.com</a>.</span></div></li>
+      <li><div class="num">1</div><div><b>Email us</b><span>Send your name, country, shipping address, phone number and quantity to <a class="email" href="#" data-mail>maeilcoffees@gmail.com</a>.</span></div></li>
       <li><div class="num">2</div><div><b>Get your quote</b><span>We reply with the total, including shipping to your country.</span></div></li>
       <li><div class="num">3</div><div><b>Pay with <span class="paypal">PayPal</span></b><span>Secure payment via PayPal. We ship once payment is confirmed.</span></div></li>
     </ol>
@@ -97,7 +97,7 @@ g.innerHTML = SECTIONS.map(([title, files], si) =>
 
 // 주문 메일 (미리 채운 양식)
 const subject = 'MAEKEO POT Order Inquiry';
-const body = 'Hello MAEKEO,\n\nI would like to order the MAEKEO POT.\n\n- Name:\n- Country:\n- Shipping address:\n- Quantity:\n\nPlease send me the total price including shipping. I will pay via PayPal.\n\nThank you.';
+const body = 'Hello MAEKEO,\n\nI would like to order the MAEKEO POT.\n\n- Name:\n- Country:\n- Shipping address:\n- Phone number (with country code, for delivery):\n- Quantity:\n\nPlease send me the total price including shipping. I will pay via PayPal.\n\nThank you.';
 const mailto = 'mailto:maeilcoffees@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 document.querySelectorAll('[data-mail]').forEach(a => {
   a.href = mailto;
