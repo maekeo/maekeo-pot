@@ -22,7 +22,8 @@ body{margin:0;background:var(--bg);color:var(--label);font-family:-apple-system,
 .hero .eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;color:#E3C27A}
 .hero h1{font-size:30px;line-height:1.15;margin:8px 0 10px;letter-spacing:-.5px}
 .hero p{margin:0;color:rgba(245,237,227,.75);font-size:15px}
-.gallery img{display:block;width:100%;height:auto;border-radius:16px;margin:0 0 12px;background:var(--card)}
+.sec-box{border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.gallery img{display:block;width:100%;height:auto;margin:0;background:var(--card)}
 .sec{font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin:28px 4px 12px}
 .sec:first-child{margin-top:4px}
 .empty{border:1.5px dashed var(--sep);border-radius:16px;padding:28px 16px;text-align:center;color:var(--label3);font-size:14px;margin-bottom:12px}
@@ -75,8 +76,10 @@ body{margin:0;background:var(--bg);color:var(--label);font-family:-apple-system,
 <div class="cta"><a href="#" data-mail>✉️ Order by Email</a></div>
 
 <script>
-// 상세 이미지: 관심을 끄는 순서대로 섹션별 배열 (파일은 저장소 /en/ 폴더)
+// 상세 이미지: 가격을 맨 위에, 이후 관심을 끄는 순서대로 섹션별 배열 (파일은 저장소 /en/ 폴더)
+// 한 섹션의 이미지는 이어 붙여 한 장처럼 보이게 함 (sec-box)
 const SECTIONS = [
+  ['Pre-order Price', ['price-single']],
   ['Rich Crema at 7 Bar', ['hero-7bar', 'crema-tagline', 'crema-flow', 'difference', 'flavor-tagline', 'crema-compare']],
   ['Why We Built It', ['channel', 'story', 'details']],
   ['The Problem with Conventional Moka Pots', ['ritual-burnt', 'heat-end', 'heat-trap', 'overheat']],
@@ -86,13 +89,25 @@ const SECTIONS = [
   ['Stainless Steel, Easy Care', ['upkeep-problem', 'sus316-care', 'sus316-compare', 'sus304-durable', 'sus304-parts', 'inside-modular', 'easy-care', 'easy-dry']],
   ['Cooktops & Induction', ['cooktop-guide', 'induction']],
   ['Specifications', ['specs']],
-  ['Pricing', ['price-single']],
 ];
+// 이미지 원본 크기 (불러오기 전에 자리를 잡아 화면이 덜컹거리지 않게)
+const SIZE = {
+  'price-single':[1080,504],'hero-7bar':[1080,1935],'crema-tagline':[1080,589],'crema-flow':[1010,2576],'difference':[1080,589],'flavor-tagline':[1080,589],'crema-compare':[1080,1935],
+  'channel':[1080,576],'story':[1080,1341],'details':[1080,1772],'ritual-burnt':[1080,1935],'heat-end':[1080,589],'heat-trap':[1080,589],'overheat':[1080,1935],
+  'temp-test':[1080,1958],'air-gap':[1080,1935],'cool-chamber':[1080,589],'materials-design':[1080,589],'three-valve':[1080,1935],'top-weight':[1080,1080],
+  'filter-basket':[1080,589],'puck-screen':[1080,589],'metal-filter':[1080,589],'gasket':[1080,589],'dual-pressure':[1080,2043],'tuned-taste':[1040,2576],
+  'pressure-cap':[1080,589],'lower-valve':[1080,419],'perfect-pour':[1080,608],'upkeep-problem':[1080,1578],'sus316-care':[1080,2108],'sus316-compare':[1080,2155],
+  'sus304-durable':[1080,854],'sus304-parts':[1080,1935],'inside-modular':[1080,1341],'easy-care':[768,1376],'easy-dry':[1080,1935],'cooktop-guide':[1080,1935],
+  'induction':[1080,782],'specs':[1080,1910],
+};
 const g = document.getElementById('gallery');
 let idx = 0;
 g.innerHTML = SECTIONS.map(([title, files], si) =>
-  '<h2 class="sec" id="s' + si + '">' + title + '</h2>' +
-  files.map(f => '<img src="/en/' + f + '.jpg" alt="MAEKEO POT — ' + title + '" loading="' + (idx++ < 2 ? 'eager' : 'lazy') + '" decoding="async">').join('')
+  '<h2 class="sec" id="s' + si + '">' + title + '</h2><div class="sec-box">' +
+  files.map(f => {
+    const wh = SIZE[f] ? ' width="' + SIZE[f][0] + '" height="' + SIZE[f][1] + '"' : '';
+    return '<img src="/en/' + f + '.jpg"' + wh + ' alt="MAEKEO POT — ' + title + '" loading="' + (idx++ < 3 ? 'eager' : 'lazy') + '" decoding="async">';
+  }).join('') + '</div>'
 ).join('');
 
 // 주문 메일 (미리 채운 양식)
